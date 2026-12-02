@@ -74,13 +74,18 @@ if [ ! -f "$SCRIPT_DIR/README.md" ]; then
 fi
 
 # Collect font paths once. null-delimited, so spaces/newlines in names are safe.
+SEARCH_ROOT="$SCRIPT_DIR"
+if [ -d "$SCRIPT_DIR/fonts" ]; then
+  SEARCH_ROOT="$SCRIPT_DIR/fonts"
+fi
+
 font_files=()
 while IFS= read -r -d '' file; do
   case "$file" in
     "$TARGET"/*) continue ;;
   esac
   font_files+=("$file")
-done < <(find "$SCRIPT_DIR" -type f \( -iname '*.ttf' -o -iname '*.otf' \) -not -path '*/.git/*' -print0)
+done < <(find "$SEARCH_ROOT" -type f \( -iname '*.ttf' -o -iname '*.otf' \) -not -path '*/.git/*' -print0)
 
 font_count=${#font_files[@]}
 if [ "$font_count" -eq 0 ]; then

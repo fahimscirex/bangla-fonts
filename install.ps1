@@ -138,8 +138,13 @@ if (-not (Test-Path -LiteralPath (Join-Path $repoRoot 'README.md'))) {
     throw "README.md not found in $repoRoot. Run this script from the repository root."
 }
 
+$searchRoot = Join-Path $repoRoot 'fonts'
+if (-not (Test-Path -LiteralPath $searchRoot -PathType Container)) {
+    $searchRoot = $repoRoot
+}
+
 $fontFiles = @(
-    Get-ChildItem -LiteralPath $repoRoot -Recurse -File |
+    Get-ChildItem -LiteralPath $searchRoot -Recurse -File |
         Where-Object {
             ($_.Extension -in '.ttf', '.otf') -and
             ($_.FullName -notmatch '[\\/]\.git[\\/]')

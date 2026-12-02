@@ -1,2 +1,13 @@
 # Font source archives — not tracked
 *.zip
+
+# Font cache/index files created by fontconfig and mkfontdir (this repo can live inside a font dir)
+.uuid
+fonts.dir
+fonts.scale
+fonts.cache-*
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,48 @@
+name: Release zips
+
+# Push a tag (git tag v2026.12.02 && git push origin v2026.12.02) or run by hand from the Actions tab.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to create or update (e.g. v2026.12.02)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zips
+        run: |
+          mkdir -p stage dist
+          for set in Unicode ANSI All; do
+            name="Bangla-Fonts-$set"
+            mkdir -p "stage/$name/fonts"
+            if [ "$set" = All ]; then
+              cp -r fonts/Unicode fonts/ANSI "stage/$name/fonts/"
+            else
+              cp -r "fonts/$set" "stage/$name/fonts/"
+            fi
+            # installers look for fonts/ next to themselves, so the zip works after extracting
+            cp README.md install.sh install.ps1 install.bat "stage/$name/"
+            (cd stage && zip -qr -9 "../dist/$name.zip" "$name")
+          done
+          ls -lh dist
+
+      - name: Publish release
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --title "Bangla Fonts $TAG" --generate-notes --target "$GITHUB_SHA"
+          fi

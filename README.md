@@ -1,8 +1,8 @@
 # Bangla Fonts
 
 A curated collection of Bangla (Bengali) fonts, organized into one directory per
-typeface family for easy browsing and installation. It currently holds **204 font
-families** across **438 font files** — spanning modern Unicode fonts, display and
+typeface family for easy browsing and installation. It currently holds **724 font
+families** across **2,245 font files** — spanning modern Unicode fonts, display and
 decorative faces, and older legacy (Bijoy-style) fonts.
 
 ## Removal / takedown requests
@@ -12,17 +12,54 @@ please email **fahimscirex@tutanota.com** and it will be taken down.
 
 ## Structure
 
-Each family lives in its own folder, with weight/style variants inside:
+Fonts are split by encoding. `fonts/Unicode/` holds fonts with real Bengali
+Unicode glyphs (U+0980–U+09FF); `fonts/ANSI/` holds legacy non-Unicode
+(Bijoy-style) fonts that need a Bijoy keyboard layout. Families that ship both
+kinds appear in both folders. Each family lives in its own folder, with
+weight/style variants inside:
 
 ```
 Bangla Fonts/
-├── Anek Bangla/
-│   ├── AnekBangla-Regular.ttf
-│   ├── AnekBangla-Bold.ttf
-│   └── ...
-├── Kohinoor Bangla/
-├── Solaiman Lipi/
-└── ...
+├── fonts/
+│   ├── Unicode/
+│   │   ├── Anek Bangla/
+│   │   │   ├── AnekBangla-Regular.ttf
+│   │   │   ├── AnekBangla-Bold.ttf
+│   │   │   └── ...
+│   │   ├── Kohinoor Bangla/
+│   │   └── ...
+│   └── ANSI/
+│       ├── Abirvab/
+│       └── ...
+└── README.md
+```
+
+## Download
+
+The quickest way to get the fonts is a release zip. These links always point to
+the latest release:
+
+| Download | Contents | Size |
+|---|---|---|
+| [Bangla-Fonts-Unicode.zip](https://github.com/fahimscirex/bangla-fonts/releases/latest/download/Bangla-Fonts-Unicode.zip) | Unicode fonts only (what most people want) | ~150 MB |
+| [Bangla-Fonts-ANSI.zip](https://github.com/fahimscirex/bangla-fonts/releases/latest/download/Bangla-Fonts-ANSI.zip) | Legacy Bijoy-style fonts only | ~56 MB |
+| [Bangla-Fonts-All.zip](https://github.com/fahimscirex/bangla-fonts/releases/latest/download/Bangla-Fonts-All.zip) | Everything | ~205 MB |
+
+Each zip includes the installers, so you can extract it and follow
+[Installation](#installation) below.
+
+To clone instead, skip the history to keep the download small:
+
+```sh
+git clone --depth 1 https://github.com/fahimscirex/bangla-fonts.git
+```
+
+To clone only the Unicode fonts:
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/fahimscirex/bangla-fonts.git
+cd bangla-fonts
+git sparse-checkout set fonts/Unicode
 ```
 
 ## Installation
@@ -115,5 +152,6 @@ to have a font taken down.
 ## Credits
 
 - Some font files are sourced from [@mistu01](https://github.com/mistu01).
+- Free font collection sourced from [Banglar Font](https://banglarfont.xyz/).
 - And, above all, the original authors, designers, and foundries who created
   these typefaces — full credit and all rights belong to them.
